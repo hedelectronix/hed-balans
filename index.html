@@ -897,9 +897,9 @@ VIEWS.dash=()=>{
 function ownerStrip(cashTotal,stockVal){
   const cs=list('contragents');
   const ks=cs.filter(c=>isCli(c)||isSup(c));
-  const debtors=ks.filter(c=>netBal(c)>0.009),recv=debtors.reduce((a,c)=>a+netBal(c),0);
+  const debtors=ks.filter(c=>isCli(c)&&netBal(c)>0.009),recv=debtors.reduce((a,c)=>a+netBal(c),0);
   const sups=ks.filter(c=>netBal(c)<-0.009),pay=sups.reduce((a,c)=>a-netBal(c),0);
-  const net=cashTotal+stockVal+recv-pay;
+  const net=cashTotal+stockVal+ks.reduce((a,c)=>a+netBal(c),0);
   const top=(arr,f)=>arr.sort((a,b)=>f(b)-f(a)).slice(0,3).map(c=>esc(c.name)+' '+money(f(c))).join(', ');
   return `<div class="owner"><div class="owner-h"><span>Egasi uchun · umumiy holat</span><small>Faqat do'kon egasi ko'radi</small></div>
    <div class="owner-g">
