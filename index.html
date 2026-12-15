@@ -898,13 +898,13 @@ function ownerStrip(cashTotal,stockVal){
   const cs=list('contragents');
   const ks=cs.filter(c=>isCli(c)||isSup(c));
   const debtors=ks.filter(c=>isCli(c)&&netBal(c)>0.009),recv=debtors.reduce((a,c)=>a+netBal(c),0);
-  const sups=ks.filter(c=>netBal(c)<-0.009),pay=sups.reduce((a,c)=>a-netBal(c),0);
+  const sups=ks.filter(c=>isSup(c)&&netBal(c)<-0.009),pay=sups.reduce((a,c)=>a-netBal(c),0);
   const net=cashTotal+stockVal+ks.reduce((a,c)=>a+netBal(c),0);
   const top=(arr,f)=>arr.sort((a,b)=>f(b)-f(a)).slice(0,3).map(c=>esc(c.name)+' '+money(f(c))).join(', ');
   return `<div class="owner"><div class="owner-h"><span>Egasi uchun · umumiy holat</span><small>Faqat do'kon egasi ko'radi</small></div>
    <div class="owner-g">
-    <button class="oc" data-go="contragents"><span class="ol">Qarzdor mijozlar</span><span class="oval pos">${money(recv)}</span><span class="os">${debtors.length} ta kontragent${debtors.length?' · '+top(debtors,c=>netBal(c)):''}</span></button>
-    <button class="oc" data-go="contragents"><span class="ol">Ta'minotchilarga qarzimiz</span><span class="oval ${pay>0?'neg':''}">${pay>0?'−':''}${money(pay)}</span><span class="os">${sups.length} ta kontragent${sups.length?' · '+top(sups,c=>-netBal(c)):''}</span></button>
+    <button class="oc" data-go="contragents"><span class="ol">Qarzdor mijozlar</span><span class="oval pos">${money(recv)}</span><span class="os">${debtors.length} ta mijoz${debtors.length?' · '+top(debtors,c=>netBal(c)):''}</span></button>
+    <button class="oc" data-go="contragents"><span class="ol">Ta'minotchilarga qarzimiz</span><span class="oval ${pay>0?'neg':''}">${pay>0?'−':''}${money(pay)}</span><span class="os">${sups.length} ta ta'minotchi${sups.length?' · '+top(sups,c=>-netBal(c)):''}</span></button>
     <button class="oc" data-go="cash"><span class="ol">Kassadagi umumiy pul</span><span class="oval">${money(cashTotal)}</span><span class="os">≈ ${money(fromBase(cashTotal,'UZS'),'UZS')}</span></button>
     <button class="oc" data-go="stock"><span class="ol">Ombor qiymati</span><span class="oval">${money(stockVal)}</span><span class="os">tannarx bo'yicha</span></button>
     <div class="oc total"><span class="ol">Hisoblangan umumiy balans</span><span class="oval">${money(net)}</span><span class="os">Kassa + ombor tannarxi + mijozlardan olinadigan qarz − ta'minotchilarga qarz (ham mijoz, ham ta'minotchi bo'lganlarda bir-biridan ayirilgan). Naqd pul emas: ichida ombordagi tovar va hali undirilmagan qarzlar bor.</span></div>
